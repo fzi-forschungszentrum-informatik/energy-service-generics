@@ -20,4 +20,4 @@ SPDX-FileCopyrightText: 2024 FZI Research Center for Information Technology
 SPDX-License-Identifier: Apache-2.0
 """
 
-__version__ = "0.12.3"
+__version__ = "0.13.0"

@@ -22,7 +22,7 @@ SPDX-License-Identifier: Apache-2.0
 
 import asyncio
 from copy import deepcopy
-from multiprocessing import Process
+import multiprocessing
 from uuid import uuid1
 from time import sleep
 
@@ -106,7 +106,10 @@ class APIInProcess:
         def _run_API(api):
             api.run()
 
-        self.process = Process(
+        # The API instance (and any patches/mocks applied by tests) must be
+        # inherited by the child rather than pickled, which only works with
+        # "fork". Python 3.14 changed the default on Linux to "forkserver".
+        self.process = multiprocessing.get_context("fork").Process(
             target=_run_API,
             kwargs={"api": self.api},
             daemon=True,

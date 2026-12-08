@@ -16,7 +16,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Base image for tag x.y.z
-FROM python:3.11 AS esg-base
+FROM python:3.14 AS esg-base
 
 # Install the auto-pytest tool incl. dependencies.
 RUN apt-get update && \
